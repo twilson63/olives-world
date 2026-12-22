@@ -12,9 +12,21 @@ const course=[
 [[9,0,'KYr',160],[6,2,'h',180],[5,3,'c',340,'v'],[8,1,'Nrcp',180],[5,3,'h',430,'f'],[8,0,'KSrh',170],[5,2,'c',390,'m'],[7,3,'rhp',190],[5,1,'h',360,'v'],[10,0,'Ircc',180]],
 [[8,0,'KYrh',190],[5,2,'r',200],[5,4,'h',430,'f'],[7,1,'Srhp',400,'m'],[5,3,'c',210],[8,0,'KNrrh',380,'v'],[5,3,'h',470,'f'],[7,2,'Irchp',410,'m'],[8,0,'KYS',150],[24,0,'B',0]]];
 let ac,mute=false,L=0,t=0,p,tiles,loot,bots,fx=[],shots,cps,zones,end,cam=0,mode,points=0,beat=0,buffer=0,cp=0,lives=5,nip=0,banner=0,wait=0;
-function sound(seq,d=.08,type='square',vol=.035){if(!ac||mute)return;seq.forEach((f,i)=>{if(!f)return;let o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+i*d;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,a);g.gain.exponentialRampToValueAtTime(.0001,a+d*1.5);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d*1.6)})}
-onkeydown=e=>{let k=e.code;if(['Space','ArrowUp','ArrowDown'].includes(k))e.preventDefault();if(e.repeat)return;ac??=new AudioContext();if(ac.state==='suspended')ac.resume();K[k]=1;
+function sound(seq,d=.08,type='square',vol=.035){if(!ac||mute||ac.state!=='running')return;seq.forEach((f,i)=>{if(!f)return;let o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+i*d;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,a);g.gain.exponentialRampToValueAtTime(.0001,a+d*1.5);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d*1.6)})}
+function unlockAudio(){
+ if(mute||ac?.state==='running')return;
+ try{
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context)return;
+  if(!ac||ac.state==='closed')ac=new Context();
+  ac.resume().catch(()=>{}); // Retry on the next real gesture after an interruption.
+ }catch(err){console.warn('Audio unavailable',err)}
+}
+// Touch pointerdown can precede user activation. Retry at the end of the tap.
+for(const event of ['touchend','pointerup','click'])document.addEventListener(event,unlockAudio,{capture:true,passive:true});
+onkeydown=e=>{let k=e.code;if(['Space','ArrowUp','ArrowDown'].includes(k))e.preventDefault();if(e.repeat)return;K[k]=1;
 if(k==='KeyM')mute=!mute;
+unlockAudio();
 if(['title','over','win'].includes(mode)&&['Enter','Space'].includes(k)){
  sound([392,523,659,784]);if(mode!=='over'){start();return}k='Enter';
 }
