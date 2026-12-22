@@ -17,6 +17,10 @@ python3 -m http.server 8123
 # then visit http://localhost:8123/
 ```
 
+Want one file you can email or drop anywhere? Open
+`olive-on-the-porch.html`. It is a single self-contained build with all CSS
+and JS inline and no other file required.
+
 Controls:
 
 - Left/Right arrows or A/D: move
@@ -33,6 +37,7 @@ Controls:
 - `art.js`: drawing helpers (glow, skyline)
 - `touch.js`: mobile on-screen button input
 - `mobile.css`: mobile styling
+- `olive-on-the-porch.html`: single-file standalone build, no other files needed
 - `city.js`: sibling city-themed variant (not loaded by index.html)
 - `original.html`, `original.js`, `game.js`: the earlier "Raccoon World" prototype
 
