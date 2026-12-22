@@ -1,0 +1,44 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Olive on the Porch</title><style>body{margin:0;background:radial-gradient(ellipse at top,#29585b,#101e32);min-height:100vh;color:#fff5ce;text-align:center;font:bold 18px system-ui;touch-action:none;user-select:none}h1{font-size:clamp(18px,4vh,34px);margin:1vh}canvas{width:min(100%,138vh,960px);border-radius:16px;display:block;margin:auto}button{background:#ffcd68;border:0;border-radius:18px;color:#352b32;font:bold 22px system-ui;width:23%;height:12vh;max-height:76px;margin:1vh 1%;touch-action:none}button:active{background:#6cd8b4}#j{margin-left:15%}</style><h1>Olive on the Porch</h1><canvas width=1800 height=900 id=c></canvas><button id=l>◀</button><button id=r>▶</button><button id=j>Jump</button><script>
+const g=c.getContext('2d'),K={},box=(x,y,w,h,s)=>{g.fillStyle=s;g.fillRect(x,y,w,h)},txt=(s,x,y,n=30,col='#fff7dc')=>{g.fillStyle=col;g.font=`bold ${n}px system-ui`;g.textAlign='center';g.fillText(s,x,y)};
+let level=0,total=0,x,y,v,on,coins,cats,fruit,ledges,won,t=0,hint;
+function reset(){x=50;y=390;v=0;on=true;hint=0}
+let room,rooms,need,locked;
+function start(){room=coins=0;rooms=3+level;won=false;enter()}start();
+function enter(){reset();locked=0;need=coins+3+level;
+let h=[[305,222,295,210],[283,315,216,285],[310,202,267,190],[287,195,302,205],[295,230,310,198]][(room+level)%5];
+ledges=[[0,390,900],...h.map((b,i)=>[145+174*i-68+level*12,b,136-level*24])];
+fruit=[[83,356],...h.map((b,i)=>[145+174*i,b-36]),[761,356]];
+cats=[315,604,465].slice(0,Math.min(3,1+level+(room>=2?1:0))).map((a,i)=>({a:a+((room+i)%3-1)*18,x:a,s:.028+.005*level+.002*room}))}
+function press(k){if(k==='j'&&!K.j){if(won){level++;if(level===3)level=total=0;start()}else if(on){v=-14;on=false}}K[k]=1}
+for(let b of document.querySelectorAll('button')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(b.id)};b.onlostpointercapture=()=>K[b.id]=0}
+const key=e=>({ArrowLeft:'l',ArrowRight:'r',ArrowUp:'j',Space:'j'})[e.code];onkeydown=e=>{if(key(e)){e.preventDefault();if(!e.repeat)press(key(e))}};onkeyup=e=>K[key(e)]=0;onblur=()=>Object.keys(K).forEach(k=>K[k]=0);
+function tick(){t++;if(won)return;x=Math.max(22,Math.min(876,x+4*((K.r||0)-(K.l||0))));let old=y;y+=v+=.68;on=false;for(let [a,b,w] of ledges)if(x>a-10&&x<a+w+10&&old<=b&&y>=b){on=true;y=b;v=0}
+fruit=fruit.filter(([a,b])=>{if(Math.hypot(a-x,b-y+23)<41){coins++;return false}return true});
+cats=cats.filter(p=>{p.x=p.a+65*Math.sin(t*p.s+p.a);if(Math.abs(p.x-x)<32&&y>353){if(old<=361&&v>0){v=-10;return false}reset();hint=t+90}return true});if(x>834&&on&&y===390){if(coins<need)locked=t+75;else if(room+1<rooms){room++;enter()}else{won=true;total+=coins}}}
+g.scale(2,2)
+const ink='#273144',cream='#fff4cf',gold='#ffcd65',sin=Math.sin;
+function dot(x,y,r,s,h=r,a=0){g.beginPath();g.ellipse(x,y,r,h,a,0,7);g.fillStyle=s;g.fill()}
+function rect(x,y,w,h,s,r=6){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=s;g.fill()}
+function scene(){let [sky,haze,far,near]=[['#58bedc','#ffeabc','#91cbb0','#429989'],['#cb7094','#ffdb90','#d78f84','#835776'],['#302a69','#c595dc','#7363ac','#41487e']][level];let grad=g.createLinearGradient(0,28,0,295);grad.addColorStop(0,sky);grad.addColorStop(1,haze);box(0,0,900,450,grad)
+for(let i=3;i;i--)dot(762,116,29+i*13,'#fff4bc27');dot(762,116,30,cream)
+for(let i=0;i<6;i++){let a=(i*201+t*.105)%1110-100,b=100+i*71%102;for(let j=-1;j<=1;j++)dot(a+j*32,b,42,'#ffffff42',j?11:21)}
+for(let i=0;i<22;i++)dot(i*49,294+47*sin(i*1.35),92,far,80)
+for(let i=0;i<42;i++)dot(i*23,340+23*sin(i*4),52,near,70)
+for(let i=0;i<900;i+=42)rect(i,337,11,58,'#f5d6ae');box(0,330,900,13,'#efc998');box(0,329,900,5,cream)
+for(let a of [6,324,550,894]){box(a-11,0,22,390,'#d39872');box(a-11,0,16,390,'#ffe3b5');rect(a-18,365,36,25,cream);rect(a-18,54,36,17,cream)}
+for(let i=0;i<900;i++){let b=49+35*Math.abs(sin(i*Math.PI/225));box(i,b,2,2,ink);if(i%45===22){dot(i,b+7,13,'#ffe58344');dot(i,b+6,5,cream,7)}}
+for(let [a,b,w] of ledges){rect(a,b,w,b==390?70:21,'#663e49');rect(a,b,w,16,'#bc6947');rect(a,b,w,8,'#ffbf73');box(a+4,b,w-8,3,cream);for(let i=a+12;i<a+w;i+=32)dot(i,b+12,2,'#834842')}
+for(let i=0;i<3;i++){box(0,408+i*16,900,14,['#c17a56','#ad6149','#995144'][i]);for(let j=i*67;j<900;j+=190)box(j,408+i*16,3,14,'#743e43')}
+rect(814,274,80,116,cream,18);rect(820,281,68,109,'#176063',14);rect(826,287,56,39,'#348b82');txt(coins<need?'+'+(need-coins):room+1<rooms?'NEXT':'EXIT',854,313,18);dot(874,351,5,gold)
+}
+let facing=1;
+function pet(a,b,d,cat=false){g.save();g.translate(a,b);g.scale(d*(cat ? .81:1),cat ? .81:1);let fur=cat?'#ff933a':'#91a5b3',step=sin(t*.27)*(cat||K.l||K.r?3:0);dot(0,0,21,'#36193952',4)
+for(let i=0;i<6;i++)dot(-10-i*4,-11-i*i*.72+3*sin(t*.1),8,i%2?fur:cat?'#b74c23':ink)
+for(let s of [-1,1])dot(s*8,-4+s*step,7,ink,4);g.translate(0,-Math.abs(step)*.65+sin(t*.08));rect(-15,-27,30,21,ink,9);rect(-13,-25,26,17,cat?fur:'#12bead',8);dot(1,-14,cat?7:3,cat?cream:gold)
+for(let s of [-1,1]){dot(14*s,-45,8,ink,10,-s*.5);dot(14*s,-45,5,'#ffac93',6)}
+dot(0,-32,23,ink,17);dot(0,-32,21,fur,15);for(let s of [-1,1]){if(!cat)dot(s*11,-32,11,ink,8,-s*.28);dot(s*9+2,-33,4,cat?ink:cream,t%196<6?1:5);if(t%196>=6)dot(s*9+3,-34,2,cat?cream:ink)}dot(2,-25,9,cream,6);dot(2,-28,4,ink,3);g.restore()}
+function grapes(a,b){dot(a,b,21,'#fff1a94a');dot(a+4,b-13,9,'#43944c',5,-.5);for(let j=0;j<3;j++)for(let i=0;i<=j;i++){let u=a+10*i-5*j,z=b+11-j*9;dot(u,z,7,'#522469');dot(u,z,5,'#ac5cdb');dot(u-2,z-2,2,'#ffdafa')}}
+function draw(){scene();for(let [a,b] of fruit)grapes(a,b+4*sin(t*.07+a));for(let p of cats)pet(p.x,390,Math.sign(Math.cos(t*p.s+p.a))||1,true);if(K.l||K.r)facing=K.l?-1:1;pet(x,y,facing);box(0,0,900,52,ink);txt(['01   Sun Porch','02   Sunset Porch','03   Moon Porch'][level],134,34,23, gold);txt(`Room ${room+1}/${rooms}   ·   ${coins<need?'Collect '+(need-coins)+' more':'Door open →'}`,463,33,19);grapes(790,26);txt(`${coins} / ${rooms*6}`,850,34,23);if(locked>t&&coins<need){rect(288,80,324,43,cream);txt(`Find ${need-coins} more to open`,450,109,22,ink)}else if(hint>t)rect(288,80,324,43,cream);
+if(hint>t&&locked<=t)txt('Cat got you! Coins kept.',450,110,26,'#392534');if(won){box(0,0,900,450,'#102335de');for(let i=0;i<90;i++)box(i*107%900,(i*71+t*3)%450,7,12,['#ffcb62','#ff8595','#52daba'][i%3]);txt(level===2?'Olive made it home!':'Porch complete!',450,162,48);txt(`🪙 ${coins} of ${rooms*6} coins  ·  ${total} total`,450,237,34);txt('Jump to '+(level===2?'play again':'continue'),450,310)}}
+let last=0;function frame(now){last=Math.max(last,now-80);while(last<now){tick();last+=1000/60}draw();requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script>
