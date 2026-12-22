@@ -1,25 +1,25 @@
 # Olive's World
 
-A self-contained HTML5 canvas platformer. No build step, no dependencies, no
-network calls. Just open it in a browser.
+A self-contained HTML5 canvas platformer. No build step required to play, no
+dependencies, no network calls.
 
-You play as Olive, a small pixel hero hopping across porches. Collect bunches
-of grapes (1 grape = 1 coin), grab the shield and the invincibility star,
-stomp patrolling bots, and reach the EXIT flag. Clear all three porches
-(Sun Porch, Lake Porch, Moon Porch) for the confetti finale.
+Guide Olive across three porch scenes: **Sun Porch**, **Lake Porch**, and
+**Moon Porch**. Collect grapes, yarn, and catnip, grab shields and stars,
+dodge walkers, hoppers, and chasers, face the boss, cross sliding planks,
+lifts, and crumbling gaps, bank progress at checkpoints, and clear all three
+porches before you run out of lives.
 
 ## How to play
 
-Open `index.html` in any modern browser, or serve the folder locally:
+Open `olives-world.html` (the current single-file build, works offline
+anywhere) or `index.html` in any modern browser, or serve the folder:
 
 ```sh
 python3 -m http.server 8123
 # then visit http://localhost:8123/
 ```
 
-Want one file you can email or drop anywhere? Open
-`olive-on-the-porch.html`. It is a single self-contained build with all CSS
-and JS inline and no other file required.
+The current build is also published at https://zenbin.org/p/olives-world
 
 Controls:
 
@@ -31,15 +31,18 @@ Controls:
 
 ## Files
 
-- `index.html`: entry point, loads the scripts below
-- `olive.js`: game engine (physics, levels, enemies, scoring, WebAudio sound)
+- `olives-world.html`: current single-file build (inline CSS/JS, all scenes)
+- `index.html`: multi-file source entry point (loads the parts below)
+- `olive.js`: game engine (course system, physics, enemies, scoring, sound)
 - `porch.js`: porch scenery rendering
 - `art.js`: drawing helpers (glow, skyline)
 - `touch.js`: mobile on-screen button input
 - `mobile.css`: mobile styling
-- `olive-on-the-porch.html`: single-file standalone build, no other files needed
-- `city.js`: sibling city-themed variant (not loaded by index.html)
-- `original.html`, `original.js`, `game.js`: the earlier "Raccoon World" prototype
+- `build.py`: regenerates `olives-world.html` from the sources above
+  (run `python3 build.py` in this folder)
+- `city.js`: city-themed variant, not loaded by the game
+- `original.html`, `original.js`, `game.js`: earlier "Raccoon World" prototype
+- `olive-on-the-porch.html`: legacy standalone prototype, kept for reference
 
 ## Credits
 
