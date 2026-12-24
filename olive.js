@@ -178,7 +178,7 @@ for(let s of tiles)if(s.x<cam+960&&s.x+s.w>cam&&!(s.c>32)){let q=s.c?{...s,x:s.x
 cps.forEach((a,i)=>{if(i&&a.x>cam-60&&a.x<cam+1000){box(a.x,a.y-80,5,80,white);box(a.x+5,a.y-80,34,22,i<=cp?'#51ffcc':'#77799a')}});
 box(end,290,6,132,white);box(end,290,72,36,ink);text('EXIT',end+10,315,21,bots.some(b=>b.type==='B'&&!b.dead)?'#ff455e':neon);
 for(let a of loot)if(!a.got&&a.x>cam-40&&a.x<cam+1000){let y=a.y+4*Math.sin(t*.07+a.x);glow(a.x,y,a.id?36:21,a.id?neon:gold);if(a.id)icon(a.id,a.x,y);else grapes(a.x,y)}
-for(let b of bots)if(b.type==='B'&&b.gate>cam-1100&&b.gate<cam+1100){if(bots.find(o=>o.gate===b.gate)===b)drawGate(b);drawDog(b)}else if(!b.dead&&b.x>cam-90&&b.x<cam+1050)drawCat(b);
+for(let b of bots)if(b.type==='B'){if(b.gate>cam-1500&&b.gate<cam+1500){if(bots.find(o=>o.gate===b.gate)===b)drawGate(b);drawDog(b)}}else if(!b.dead&&b.x>cam-90&&b.x<cam+1050)drawCat(b);
 for(let a of shots)ball(a.x,a.y,8);
 hero();for(let a of fx)box(a.x,a.y,4,4,a.color);c.restore();
 box(20,18,920,48,ink);text(name,33,49,19,neon);text('♥'.repeat(lives),168,49,20,'#ff6f8d');text(`${points}`,282,49,20,gold);

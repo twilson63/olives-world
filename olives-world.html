@@ -1,5 +1,6 @@
 <!doctype html><meta charset=utf-8><title>Olive’s World</title><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=score-api content=""><style>*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(#29204b,#08071b);color:#dedaff;display:grid;place-content:center;min-height:100vh;min-height:100dvh;overflow:hidden;text-align:center;font:bold 15px monospace}canvas{display:block;width:min(96vw,154vh,1240px);box-shadow:0 15px 80px #060518;outline:1px solid #61589c}b{color:#51ffcc}nav{display:none}button{background:#141538ba;color:#85ffed;border:2px solid currentColor;border-radius:30%;font:bold 26px monospace;width:clamp(56px,9vw,80px);height:clamp(56px,9vw,80px);box-shadow:inset 0 -5px #ffffff18;pointer-events:auto}button.down{background:#46e7cb;color:#161234;transform:translateY(3px)}#jump{margin-left:auto;color:#ffdf81;border-radius:50%;font-size:17px;width:78px;height:78px}aside{position:fixed;right:max(10px,env(safe-area-inset-right));top:8px}aside button{width:46px;height:44px;font-size:17px}
 @media(pointer:coarse),(any-pointer:coarse),(max-width:750px){p{display:none}canvas{width:min(100vw,177.77dvh)}nav{display:flex;align-items:center;gap:10px;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));pointer-events:none}}
+html{background:#08071b}
 html,body{overscroll-behavior:none;overflow:hidden}
 @media(pointer:coarse),(any-pointer:coarse),(max-width:750px){
  body{position:fixed;inset:0;min-height:0;height:100vh;height:100dvh;width:100%;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -233,7 +234,7 @@ for(let s of tiles)if(s.x<cam+960&&s.x+s.w>cam&&!(s.c>32)){let q=s.c?{...s,x:s.x
 cps.forEach((a,i)=>{if(i&&a.x>cam-60&&a.x<cam+1000){box(a.x,a.y-80,5,80,white);box(a.x+5,a.y-80,34,22,i<=cp?'#51ffcc':'#77799a')}});
 box(end,290,6,132,white);box(end,290,72,36,ink);text('EXIT',end+10,315,21,bots.some(b=>b.type==='B'&&!b.dead)?'#ff455e':neon);
 for(let a of loot)if(!a.got&&a.x>cam-40&&a.x<cam+1000){let y=a.y+4*Math.sin(t*.07+a.x);glow(a.x,y,a.id?36:21,a.id?neon:gold);if(a.id)icon(a.id,a.x,y);else grapes(a.x,y)}
-for(let b of bots)if(b.type==='B'&&b.gate>cam-1100&&b.gate<cam+1100){if(bots.find(o=>o.gate===b.gate)===b)drawGate(b);drawDog(b)}else if(!b.dead&&b.x>cam-90&&b.x<cam+1050)drawCat(b);
+for(let b of bots)if(b.type==='B'){if(b.gate>cam-1500&&b.gate<cam+1500){if(bots.find(o=>o.gate===b.gate)===b)drawGate(b);drawDog(b)}}else if(!b.dead&&b.x>cam-90&&b.x<cam+1050)drawCat(b);
 for(let a of shots)ball(a.x,a.y,8);
 hero();for(let a of fx)box(a.x,a.y,4,4,a.color);c.restore();
 box(20,18,920,48,ink);text(name,33,49,19,neon);text('♥'.repeat(lives),168,49,20,'#ff6f8d');text(`${points}`,282,49,20,gold);
