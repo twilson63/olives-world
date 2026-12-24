@@ -1,0 +1,54 @@
+# Checks every change, then publishes to Cloudflare when it lands on main.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER: wrangler@4.177.0
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Start the game and score server
+        run: |
+          npx --yes "$WRANGLER" dev --port 8787 > wrangler.log 2>&1 &
+          for i in $(seq 60); do
+            curl -sf http://localhost:8787/api/scores && exit 0
+            sleep 1
+          done
+          cat wrangler.log
+          exit 1
+      - name: Check scores, replays and refusals
+        run: node worker/test.cjs http://localhost:8787
+      - name: Check the single-file build is up to date
+        run: git diff --exit-code --stat || { echo "Run python3 build.py and commit olives-world.html"; exit 1; }
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: cloudflare
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Publish to Cloudflare
+        run: npx --yes "$WRANGLER" deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
