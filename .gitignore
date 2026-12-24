@@ -19,3 +19,8 @@ node_modules/
 .env.*
 *.pem
 *.key
+
+# Cloudflare: local state and files made by build.py
+.wrangler/
+public/
+worker/engine.js

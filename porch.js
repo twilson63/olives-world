@@ -1,6 +1,7 @@
 function porch(){
- const wood=['#814738','#70404a','#503055'][L],trim=['#ffdfac','#ffba93','#dfa6bf'][L];
- for(let i=-2;i<16;i++){let x=i*90-cam*.2%90,y=235+36*Math.sin(i+Math.floor(cam*.2/90));box(x, y,110,350,'#254859');for(let k=0;k<4;k++)box(x+10*k,y-10*k,90-18*k,45,L===2?'#243350':'#35706a')}
+ const [,,,,,wood,trim,far,near,drift]=levels[L];
+ for(let i=-2;i<16;i++){let x=i*90-cam*.2%90,y=235+36*Math.sin(i+Math.floor(cam*.2/90));box(x, y,110,350,far);for(let k=0;k<4;k++)box(x+10*k,y-10*k,90-18*k,45,near)}
+ if(drift)for(let i=0;i<34;i++)box((i*173+Math.sin(t*.02+i)*26-cam*.3%960+1920)%960,(i*97+t*(.6+i%4*.25))%310,5,5,drift);
  box(0,303,960,237,'#211831');
  for(let x=-Math.round(cam*.5)%7;x<960;x+=7)box(x,0,1,310,'#22173844');for(let y=0;y<310;y+=7)box(0,y,960,1,'#22173844');
  for(let x=-Math.round(cam*.5)%32;x<960;x+=32){box(x,315,8,180,wood);box(x,315,3,180,trim)}
